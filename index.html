@@ -122,6 +122,16 @@ textarea{min-height:96px;resize:vertical}
 .form-msg.err{color:var(--olive)}
 .thanks{font-family:var(--script);font-size:30px;color:var(--olive)}
 
+/* ---------- White elephant ---------- */
+.game-sec .lead{color:var(--muted);margin-bottom:22px}
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:20px}
+.rules div{background:var(--butter-soft);border-radius:18px;padding:14px 6px;font-size:13px;font-weight:700;color:var(--olive-deep);line-height:1.3}
+.rules b{display:block;font-family:var(--serif);font-size:24px;color:var(--olive);margin-bottom:4px}
+.steps{list-style:none;counter-reset:st;text-align:left;display:flex;flex-direction:column;gap:12px;margin-bottom:24px}
+.steps li{counter-increment:st;position:relative;padding-left:40px;font-size:15px}
+.steps li::before{content:counter(st);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--olive);color:#fff;font-weight:800;font-size:14px;display:grid;place-items:center}
+.game-sec form{margin-top:8px}
+
 /* ---------- Wishes ---------- */
 .wishes{display:flex;flex-direction:column;gap:12px;text-align:left}
 .wish{background:#fff;border-radius:20px;padding:18px 20px;border-left:4px solid var(--butter)}
@@ -266,6 +276,36 @@ footer .names{font-family:var(--script);font-size:34px;color:var(--butter-deep);
     </div>
   </section>
 
+  <!-- ========== White elephant ========== -->
+  <section class="game-sec" id="game">
+    <div class="wrap reveal">
+      <div class="eyebrow">Тойдогу оюн</div>
+      <h2>Ак пил 🐘🎁</h2>
+      <p class="lead">«Белый слон» — белек алмашуу оюну. Ким эмне аларын эч ким билбейт, белекти бири-биринен «уурдап» алса да болот!</p>
+      <div class="card">
+        <div class="rules">
+          <div><b>500 с</b>белектин баасы ушундан ашпасын</div>
+          <div><b>🎁</b>ичинде эмне экени билинбей оролсун</div>
+          <div><b>🤫</b>ким алып келгени жашыруун</div>
+        </div>
+        <ol class="steps">
+          <li>Ар бир оюнчу 500 сомго чейинки белек алып келет. Аны ичи да, формасы да билинбегендей ороп келиңиз — кутуга салсаңыз жакшы.</li>
+          <li>Белектер бир столго чогултулат, оюнчулар чүчү кулак менен кезек номерин алышат.</li>
+          <li>Биринчи оюнчу столдон каалаган белекти тандап, баарынын көзүнчө ачат.</li>
+          <li>Кийинки оюнчу же жаңы белек ачат, же мурда ачылган белекти бирөөдөн уурдап алат. Белегин уурдатып жиберген адам жаңысын ачат же башка бирөөдөн уурдайт.</li>
+          <li>Бир белек 3 жолу уурдалса, акыркы ээсинде калат. Бардык белектер ачылганда оюн бүтөт — ар ким колундагы белекти үйүнө алып кетет!</li>
+        </ol>
+        <form id="game-form" novalidate>
+          <input type="text" name="name" placeholder="Атыңыз" required autocomplete="name" maxlength="80">
+          <label class="opt"><input type="radio" name="answer" value="Ойнойм" checked><span>Ооба, ойнойм! 🎁</span></label>
+          <label class="opt"><input type="radio" name="answer" value="Ойнобойм"><span>Жок, четтен карап отурам</span></label>
+          <button class="btn" type="submit">Жооп берүү</button>
+          <div class="form-msg" id="game-msg" role="status"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
   <!-- ========== Wishes ========== -->
   <section id="wishes-sec">
     <div class="wrap reveal">
@@ -404,6 +444,31 @@ form.addEventListener("submit", async e => {
     msg.className = "form-msg err"; msg.textContent = "Ката кетти, кайра аракет кылыңыз";
   }
 });
+
+/* --- White elephant poll → Google Sheets (лист «Ак пил») --- */
+(() => {
+  const f = document.getElementById("game-form"), m = document.getElementById("game-msg");
+  f.addEventListener("submit", async e => {
+    e.preventDefault();
+    const data = new FormData(f);
+    const name = (data.get("name") || "").trim();
+    if (!name) { m.className = "form-msg err"; m.textContent = "Атыңызды жазыңыз"; f.name.focus(); return; }
+    if (!CONFIG.sheetUrl) { m.className = "form-msg err"; m.textContent = "Форма азырынча туташтырыла элек"; return; }
+    const btn = f.querySelector("button[type=submit]");
+    btn.disabled = true; btn.textContent = "Жөнөтүлүүдө…"; m.textContent = "";
+    const answer = data.get("answer");
+    try {
+      await fetch(CONFIG.sheetUrl, { method: "POST", mode: "no-cors", body: new URLSearchParams({ kind: "elephant", name, answer }) });
+      const safe = name.replace(/[<>&"]/g, "");
+      f.outerHTML = answer === "Ойнойм"
+        ? `<div class="thanks">Сонун, ${safe}!</div><p class="lead" style="margin:10px 0 0">500 сомго чейинки белегиңизди жакшылап ороп келүүнү унутпаңыз 🎁</p>`
+        : `<div class="thanks">Рахмат, ${safe}!</div><p class="lead" style="margin:10px 0 0">Анда бирге күйөрман болуп отурабыз 😊</p>`;
+    } catch {
+      btn.disabled = false; btn.textContent = "Жооп берүү";
+      m.className = "form-msg err"; m.textContent = "Ката кетти, кайра аракет кылыңыз";
+    }
+  });
+})();
 
 /* --- Wishes from Google Sheets --- */
 async function loadWishes(){
