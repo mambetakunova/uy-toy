@@ -123,18 +123,17 @@ textarea{min-height:96px;resize:vertical}
 .thanks{font-family:var(--script);font-size:30px;color:var(--olive)}
 
 /* ---------- White elephant ---------- */
-.game-sec .lead{color:var(--muted);margin-bottom:22px}
-.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:20px}
+.game-q{display:flex;flex-direction:column;gap:10px;margin:6px 0;padding:24px 18px}
+.game-q[hidden]{display:none}
+.game-title{font-family:var(--serif);font-weight:700;font-size:32px;color:var(--olive-deep);text-align:center;line-height:1.1}
+.game-lead{color:var(--muted);text-align:center;margin-bottom:8px}
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px;text-align:center}
 .rules div{background:var(--butter-soft);border-radius:18px;padding:14px 6px;font-size:13px;font-weight:700;color:var(--olive-deep);line-height:1.3}
 .rules b{display:block;font-family:var(--serif);font-size:24px;color:var(--olive);margin-bottom:4px}
-.steps{list-style:none;counter-reset:st;text-align:left;display:flex;flex-direction:column;gap:12px;margin-bottom:24px}
+.steps{list-style:none;counter-reset:st;text-align:left;display:flex;flex-direction:column;gap:12px;margin-bottom:8px}
 .steps li{counter-increment:st;position:relative;padding-left:40px;font-size:15px}
 .steps li::before{content:counter(st);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--olive);color:#fff;font-weight:800;font-size:14px;display:grid;place-items:center}
-.game-cta{font-weight:700;color:var(--olive-deep)}
-.game-cta a{color:var(--olive)}
-.q{font-weight:800;color:var(--olive-deep);margin:10px 0 -2px 6px}
-.game-q{display:flex;flex-direction:column;gap:10px}
-.game-q[hidden]{display:none}
+.q{font-weight:800;color:var(--olive-deep);margin:4px 0 -2px 6px}
 
 /* ---------- Wishes ---------- */
 .wishes{display:flex;flex-direction:column;gap:12px;text-align:left}
@@ -262,30 +261,6 @@ footer .names{font-family:var(--script);font-size:34px;color:var(--butter-deep);
     </div>
   </section>
 
-  <!-- ========== White elephant ========== -->
-  <section class="game-sec" id="game">
-    <div class="wrap reveal">
-      <div class="eyebrow">Тойдогу оюн</div>
-      <h2>Ак пил 🐘🎁</h2>
-      <p class="lead">«Белый слон» — белек алмашуу оюну. Ким эмне аларын эч ким билбейт, белекти бири-биринен «уурдап» алса да болот!</p>
-      <div class="card">
-        <div class="rules">
-          <div><b>500 с</b>белектин баасы ушундан ашпасын</div>
-          <div><b>🎁</b>ичинде эмне экени билинбей оролсун</div>
-          <div><b>🤫</b>ким алып келгени жашыруун</div>
-        </div>
-        <ol class="steps">
-          <li>Ар бир оюнчу 500 сомго чейинки белек алып келет. Аны ичи да, формасы да билинбегендей ороп келиңиз — кутуга салсаңыз жакшы.</li>
-          <li>Белектер бир столго чогултулат, оюнчулар чүчү кулак менен кезек номерин алышат.</li>
-          <li>Биринчи оюнчу столдон каалаган белекти тандап, баарынын көзүнчө ачат.</li>
-          <li>Кийинки оюнчу же жаңы белек ачат, же мурда ачылган белекти бирөөдөн уурдап алат. Белегин уурдатып жиберген адам жаңысын ачат же башка бирөөдөн уурдайт.</li>
-          <li>Бир белек 3 жолу уурдалса, акыркы ээсинде калат. Бардык белектер ачылганда оюн бүтөт — ар ким колундагы белекти үйүнө алып кетет!</li>
-        </ol>
-        <p class="game-cta">Ойнойсузбу же жокпу — төмөндөгү <a href="#rsvp">«Келесизби?»</a> формасында белгилеп коюңуз ↓</p>
-      </div>
-    </div>
-  </section>
-
   <!-- ========== RSVP ========== -->
   <section class="rsvp-sec" id="rsvp">
     <div class="wrap reveal">
@@ -294,11 +269,26 @@ footer .names{font-family:var(--script);font-size:34px;color:var(--butter-deep);
       <p class="lead">Урматтуу конок, келериңизди ырастап коюуңузду суранабыз.</p>
       <form id="form" novalidate>
         <input type="text" name="name" placeholder="Атыңыз" required autocomplete="name" maxlength="80">
-        <label class="opt"><input type="radio" name="answer" value="Ооба, барам" checked><span>Ооба, барам</span></label>
+        <label class="opt"><input type="radio" name="answer" value="Ооба, барам"><span>Ооба, барам</span></label>
         <label class="opt"><input type="radio" name="answer" value="Жубайым менен барам"><span>Жубайым менен барам</span></label>
         <label class="opt"><input type="radio" name="answer" value="Тилекке каршы, келе албайм"><span>Тилекке каршы, келе албайм</span></label>
-        <div class="game-q" id="game-q">
-          <div class="q">Ак пил оюнуна катышасызбы? 🐘</div>
+        <div class="game-q card" id="game-q" hidden>
+          <div class="eyebrow" style="margin:0;text-align:center">Тойдогу оюн</div>
+          <div class="game-title">Ак пил 🐘🎁</div>
+          <p class="game-lead">«Белый слон» — белек алмашуу оюну. Ким эмне аларын эч ким билбейт, белекти бири-биринен «уурдап» алса да болот!</p>
+          <div class="rules">
+            <div><b>500 с</b>белектин баасы ушундан ашпасын</div>
+            <div><b>🎁</b>ичинде эмне экени билинбей оролсун</div>
+            <div><b>🤫</b>ким алып келгени жашыруун</div>
+          </div>
+          <ol class="steps">
+            <li>Ар бир оюнчу 500 сомго чейинки белек алып келет. Аны ичи да, формасы да билинбегендей ороп келиңиз — кутуга салсаңыз жакшы.</li>
+            <li>Белектер бир столго чогултулат, оюнчулар чүчү кулак менен кезек номерин алышат.</li>
+            <li>Биринчи оюнчу столдон каалаган белекти тандап, баарынын көзүнчө ачат.</li>
+            <li>Кийинки оюнчу же жаңы белек ачат, же мурда ачылган белекти бирөөдөн уурдап алат. Белегин уурдатып жиберген адам жаңысын ачат же башка бирөөдөн уурдайт.</li>
+            <li>Бир белек 3 жолу уурдалса, акыркы ээсинде калат. Бардык белектер ачылганда оюн бүтөт — ар ким колундагы белекти үйүнө алып кетет!</li>
+          </ol>
+          <div class="q">Ак пил оюнуна катышасызбы?</div>
           <label class="opt"><input type="radio" name="game" value="Ойнойм"><span>Ооба, ойнойм! 🎁</span></label>
           <label class="opt"><input type="radio" name="game" value="Ойнобойм"><span>Жок, четтен карап отурам</span></label>
         </div>
@@ -439,6 +429,7 @@ form.addEventListener("submit", async e => {
   const data = new FormData(form);
   const name = (data.get("name") || "").trim();
   if (!name) { msg.className = "form-msg err"; msg.textContent = "Атыңызды жазыңыз"; form.name.focus(); return; }
+  if (!data.get("answer")) { msg.className = "form-msg err"; msg.textContent = "Келесизби — белгилеңиз"; return; }
   const coming = data.get("answer") !== NOT_COMING;
   const game = coming ? (data.get("game") || "") : "";
   if (coming && !game) { msg.className = "form-msg err"; msg.textContent = "Ак пил оюнуна катышасызбы — белгилеңиз"; return; }
