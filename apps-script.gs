@@ -10,19 +10,16 @@
 //   3. Нажмите ✏️ (карандаш) у текущего развертывания.
 //   4. Версия: «Новая версия» → Развернуть.
 
-const HEADERS = ['Убакыт', 'Аты', 'Жооп', 'Каалоо'];
+const HEADERS = ['Убакыт', 'Аты', 'Жооп', 'Ак пил', 'Каалоо'];
 
 function sheet_() {
   const sh = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
   if (sh.getLastRow() === 0) sh.appendRow(HEADERS);
-  return sh;
-}
-
-// Отдельный лист для опроса «Ак пил» (Белый слон) — создаётся сам при первом ответе
-function elephantSheet_() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
-  const sh = ss.getSheetByName('Ак пил') || ss.insertSheet('Ак пил', ss.getNumSheets());
-  if (sh.getLastRow() === 0) sh.appendRow(['Убакыт', 'Аты', 'Ойнойт бу?']);
+  // Старая таблица без колонки «Ак пил»: вставляем её рядом с «Жооп», старые пожелания сдвигаются в E
+  else if (sh.getRange(1, 4).getValue() === 'Каалоо') {
+    sh.insertColumnBefore(4);
+    sh.getRange(1, 4).setValue('Ак пил');
+  }
   return sh;
 }
 
@@ -30,11 +27,7 @@ function elephantSheet_() {
 function doPost(e) {
   const p = e.parameter || {};
   const clean = (v, n) => String(v || '').replace(/^[=+\-@]/, "'$&").slice(0, n);
-  if (p.kind === 'elephant') {
-    elephantSheet_().appendRow([new Date(), clean(p.name, 80), clean(p.answer, 20)]);
-  } else {
-    sheet_().appendRow([new Date(), clean(p.name, 80), clean(p.answer, 60), clean(p.wish, 600)]);
-  }
+  sheet_().appendRow([new Date(), clean(p.name, 80), clean(p.answer, 60), clean(p.game, 20), clean(p.wish, 600)]);
   return ContentService.createTextOutput(JSON.stringify({ ok: true }))
     .setMimeType(ContentService.MimeType.JSON);
 }
@@ -43,8 +36,8 @@ function doPost(e) {
 function doGet() {
   const rows = sheet_().getDataRange().getValues().slice(1);
   const wishes = rows
-    .filter(r => String(r[3]).trim())
-    .map(r => ({ name: String(r[1]), wish: String(r[3]).replace(/^'/, '') }))
+    .filter(r => String(r[4]).trim())
+    .map(r => ({ name: String(r[1]), wish: String(r[4]).replace(/^'/, '') }))
     .reverse()
     .slice(0, 50);
   return ContentService.createTextOutput(JSON.stringify(wishes))

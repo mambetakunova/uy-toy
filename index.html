@@ -130,7 +130,11 @@ textarea{min-height:96px;resize:vertical}
 .steps{list-style:none;counter-reset:st;text-align:left;display:flex;flex-direction:column;gap:12px;margin-bottom:24px}
 .steps li{counter-increment:st;position:relative;padding-left:40px;font-size:15px}
 .steps li::before{content:counter(st);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--olive);color:#fff;font-weight:800;font-size:14px;display:grid;place-items:center}
-.game-sec form{margin-top:8px}
+.game-cta{font-weight:700;color:var(--olive-deep)}
+.game-cta a{color:var(--olive)}
+.q{font-weight:800;color:var(--olive-deep);margin:10px 0 -2px 6px}
+.game-q{display:flex;flex-direction:column;gap:10px}
+.game-q[hidden]{display:none}
 
 /* ---------- Wishes ---------- */
 .wishes{display:flex;flex-direction:column;gap:12px;text-align:left}
@@ -258,24 +262,6 @@ footer .names{font-family:var(--script);font-size:34px;color:var(--butter-deep);
     </div>
   </section>
 
-  <!-- ========== RSVP ========== -->
-  <section class="rsvp-sec" id="rsvp">
-    <div class="wrap reveal">
-      <div class="eyebrow">Сиздерди күтөбүз</div>
-      <h2>Келесизби?</h2>
-      <p class="lead">Урматтуу конок, келериңизди ырастап коюуңузду суранабыз.</p>
-      <form id="form" novalidate>
-        <input type="text" name="name" placeholder="Атыңыз" required autocomplete="name" maxlength="80">
-        <label class="opt"><input type="radio" name="answer" value="Ооба, барам" checked><span>Ооба, барам</span></label>
-        <label class="opt"><input type="radio" name="answer" value="Жубайым менен барам"><span>Жубайым менен барам</span></label>
-        <label class="opt"><input type="radio" name="answer" value="Тилекке каршы, келе албайм"><span>Тилекке каршы, келе албайм</span></label>
-        <textarea name="wish" placeholder="Каалооңуз (милдеттүү эмес)" maxlength="600"></textarea>
-        <button class="btn" type="submit">Жооп берүү</button>
-        <div class="form-msg" id="form-msg" role="status"></div>
-      </form>
-    </div>
-  </section>
-
   <!-- ========== White elephant ========== -->
   <section class="game-sec" id="game">
     <div class="wrap reveal">
@@ -295,14 +281,31 @@ footer .names{font-family:var(--script);font-size:34px;color:var(--butter-deep);
           <li>Кийинки оюнчу же жаңы белек ачат, же мурда ачылган белекти бирөөдөн уурдап алат. Белегин уурдатып жиберген адам жаңысын ачат же башка бирөөдөн уурдайт.</li>
           <li>Бир белек 3 жолу уурдалса, акыркы ээсинде калат. Бардык белектер ачылганда оюн бүтөт — ар ким колундагы белекти үйүнө алып кетет!</li>
         </ol>
-        <form id="game-form" novalidate>
-          <input type="text" name="name" placeholder="Атыңыз" required autocomplete="name" maxlength="80">
-          <label class="opt"><input type="radio" name="answer" value="Ойнойм" checked><span>Ооба, ойнойм! 🎁</span></label>
-          <label class="opt"><input type="radio" name="answer" value="Ойнобойм"><span>Жок, четтен карап отурам</span></label>
-          <button class="btn" type="submit">Жооп берүү</button>
-          <div class="form-msg" id="game-msg" role="status"></div>
-        </form>
+        <p class="game-cta">Ойнойсузбу же жокпу — төмөндөгү <a href="#rsvp">«Келесизби?»</a> формасында белгилеп коюңуз ↓</p>
       </div>
+    </div>
+  </section>
+
+  <!-- ========== RSVP ========== -->
+  <section class="rsvp-sec" id="rsvp">
+    <div class="wrap reveal">
+      <div class="eyebrow">Сиздерди күтөбүз</div>
+      <h2>Келесизби?</h2>
+      <p class="lead">Урматтуу конок, келериңизди ырастап коюуңузду суранабыз.</p>
+      <form id="form" novalidate>
+        <input type="text" name="name" placeholder="Атыңыз" required autocomplete="name" maxlength="80">
+        <label class="opt"><input type="radio" name="answer" value="Ооба, барам" checked><span>Ооба, барам</span></label>
+        <label class="opt"><input type="radio" name="answer" value="Жубайым менен барам"><span>Жубайым менен барам</span></label>
+        <label class="opt"><input type="radio" name="answer" value="Тилекке каршы, келе албайм"><span>Тилекке каршы, келе албайм</span></label>
+        <div class="game-q" id="game-q">
+          <div class="q">Ак пил оюнуна катышасызбы? 🐘</div>
+          <label class="opt"><input type="radio" name="game" value="Ойнойм"><span>Ооба, ойнойм! 🎁</span></label>
+          <label class="opt"><input type="radio" name="game" value="Ойнобойм"><span>Жок, четтен карап отурам</span></label>
+        </div>
+        <textarea name="wish" placeholder="Каалооңуз (милдеттүү эмес)" maxlength="600"></textarea>
+        <button class="btn" type="submit">Жооп берүү</button>
+        <div class="form-msg" id="form-msg" role="status"></div>
+      </form>
     </div>
   </section>
 
@@ -427,48 +430,31 @@ document.querySelectorAll(".reveal").forEach(el => io.observe(el));
 
 /* --- RSVP → Google Sheets --- */
 const form = document.getElementById("form"), msg = document.getElementById("form-msg");
+const NOT_COMING = "Тилекке каршы, келе албайм";
+// Вопрос про «Ак пил» показываем только тем, кто придёт
+const gameQ = document.getElementById("game-q");
+form.addEventListener("change", e => { if (e.target.name === "answer") gameQ.hidden = e.target.value === NOT_COMING; });
 form.addEventListener("submit", async e => {
   e.preventDefault();
   const data = new FormData(form);
   const name = (data.get("name") || "").trim();
   if (!name) { msg.className = "form-msg err"; msg.textContent = "Атыңызды жазыңыз"; form.name.focus(); return; }
+  const coming = data.get("answer") !== NOT_COMING;
+  const game = coming ? (data.get("game") || "") : "";
+  if (coming && !game) { msg.className = "form-msg err"; msg.textContent = "Ак пил оюнуна катышасызбы — белгилеңиз"; return; }
   if (!CONFIG.sheetUrl) { msg.className = "form-msg err"; msg.textContent = "Форма азырынча туташтырыла элек"; return; }
   const btn = form.querySelector("button[type=submit]");
   btn.disabled = true; btn.textContent = "Жөнөтүлүүдө…"; msg.textContent = "";
   try {
-    await fetch(CONFIG.sheetUrl, { method: "POST", mode: "no-cors", body: new URLSearchParams({ name, answer: data.get("answer"), wish: (data.get("wish") || "").trim() }) });
-    form.outerHTML = `<div class="card"><div class="thanks">Рахмат, ${name.replace(/[<>&"]/g, "")}!</div><p class="lead" style="margin:10px 0 0">Жообуңуз кабыл алынды ♥</p></div>`;
+    await fetch(CONFIG.sheetUrl, { method: "POST", mode: "no-cors", body: new URLSearchParams({ name, answer: data.get("answer"), wish: (data.get("wish") || "").trim(), game }) });
+    const gift = game === "Ойнойм" ? "<br>500 сомго чейинки белегиңизди жакшылап ороп келүүнү унутпаңыз 🎁" : "";
+    form.outerHTML = `<div class="card"><div class="thanks">Рахмат, ${name.replace(/[<>&"]/g, "")}!</div><p class="lead" style="margin:10px 0 0">Жообуңуз кабыл алынды ♥${gift}</p></div>`;
     setTimeout(loadWishes, 2500);
   } catch {
     btn.disabled = false; btn.textContent = "Жооп берүү";
     msg.className = "form-msg err"; msg.textContent = "Ката кетти, кайра аракет кылыңыз";
   }
 });
-
-/* --- White elephant poll → Google Sheets (лист «Ак пил») --- */
-(() => {
-  const f = document.getElementById("game-form"), m = document.getElementById("game-msg");
-  f.addEventListener("submit", async e => {
-    e.preventDefault();
-    const data = new FormData(f);
-    const name = (data.get("name") || "").trim();
-    if (!name) { m.className = "form-msg err"; m.textContent = "Атыңызды жазыңыз"; f.name.focus(); return; }
-    if (!CONFIG.sheetUrl) { m.className = "form-msg err"; m.textContent = "Форма азырынча туташтырыла элек"; return; }
-    const btn = f.querySelector("button[type=submit]");
-    btn.disabled = true; btn.textContent = "Жөнөтүлүүдө…"; m.textContent = "";
-    const answer = data.get("answer");
-    try {
-      await fetch(CONFIG.sheetUrl, { method: "POST", mode: "no-cors", body: new URLSearchParams({ kind: "elephant", name, answer }) });
-      const safe = name.replace(/[<>&"]/g, "");
-      f.outerHTML = answer === "Ойнойм"
-        ? `<div class="thanks">Сонун, ${safe}!</div><p class="lead" style="margin:10px 0 0">500 сомго чейинки белегиңизди жакшылап ороп келүүнү унутпаңыз 🎁</p>`
-        : `<div class="thanks">Рахмат, ${safe}!</div><p class="lead" style="margin:10px 0 0">Анда бирге күйөрман болуп отурабыз 😊</p>`;
-    } catch {
-      btn.disabled = false; btn.textContent = "Жооп берүү";
-      m.className = "form-msg err"; m.textContent = "Ката кетти, кайра аракет кылыңыз";
-    }
-  });
-})();
 
 /* --- Wishes from Google Sheets --- */
 async function loadWishes(){
