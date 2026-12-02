@@ -441,6 +441,7 @@ form.addEventListener("submit", async e => {
     await fetch(CONFIG.sheetUrl, { method: "POST", mode: "no-cors", body: new URLSearchParams({ name, answer: data.get("answer"), wish: (data.get("wish") || "").trim(), game }) });
     const gift = game === "Ойнойм" ? "<br>500 сомго чейинки белегиңизди жакшылап ороп келүүнү унутпаңыз 🎁" : "";
     form.outerHTML = `<div class="card" id="thanks-card"><div class="thanks">Рахмат, ${name.replace(/[<>&"]/g, "")}!</div><p class="lead" style="margin:10px 0 0">Жообуңуз кабыл алынды ♥${gift}</p></div>`;
+    document.querySelectorAll("#rsvp > .wrap > .eyebrow, #rsvp > .wrap > h2, #rsvp > .wrap > .lead").forEach(el => el.remove());
     document.getElementById("thanks-card").scrollIntoView({ behavior: "smooth", block: "center" });
     setTimeout(loadWishes, 2500);
   } catch {
