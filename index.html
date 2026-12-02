@@ -286,8 +286,8 @@ footer .names{font-family:var(--script);font-size:34px;color:var(--butter-deep);
             <li>Ар бир оюнчу 500 сомго чейинки белек алып келет. Аны ичи да, формасы да билинбегендей ороп келиңиз — кутуга салсаңыз жакшы.</li>
             <li>Белектер бир столго чогултулат, оюнчулар чүчү кулак менен кезек номерин алышат.</li>
             <li>Биринчи оюнчу столдон каалаган белекти тандап, баарынын көзүнчө ачат.</li>
-            <li>Кийинки оюнчу же жаңы белек ачат, же мурда ачылган белекти бирөөдөн уурдап алат. Белегин уурдатып жиберген адам жаңысын ачат же башка бирөөдөн уурдайт.</li>
-            <li>Бир белек 3 жолу уурдалса, акыркы ээсинде калат. Бардык белектер ачылганда оюн бүтөт — ар ким колундагы белекти үйүнө алып кетет!</li>
+            <li>Кийинки оюнчу же жаңы белек ачат, же мурда ачылган белекти бирөөдөн «уурдап» алат. Белегин «уурдатып» жиберген адам жаңысын ачат же башка бирөөдөн «уурдайт».</li>
+            <li>Бир белек 3 жолу «уурдалса», акыркы ээсинде калат. Бардык белектер ачылганда оюн бүтөт — ар ким колундагы белекти үйүнө алып кетет!</li>
           </ol>
           <div class="q">Ак пил оюнуна катышасызбы?</div>
           <label class="opt"><input type="radio" name="game" value="Ойнойм"><span>Ооба, ойнойм! 🎁</span></label>
@@ -440,7 +440,8 @@ form.addEventListener("submit", async e => {
   try {
     await fetch(CONFIG.sheetUrl, { method: "POST", mode: "no-cors", body: new URLSearchParams({ name, answer: data.get("answer"), wish: (data.get("wish") || "").trim(), game }) });
     const gift = game === "Ойнойм" ? "<br>500 сомго чейинки белегиңизди жакшылап ороп келүүнү унутпаңыз 🎁" : "";
-    form.outerHTML = `<div class="card"><div class="thanks">Рахмат, ${name.replace(/[<>&"]/g, "")}!</div><p class="lead" style="margin:10px 0 0">Жообуңуз кабыл алынды ♥${gift}</p></div>`;
+    form.outerHTML = `<div class="card" id="thanks-card"><div class="thanks">Рахмат, ${name.replace(/[<>&"]/g, "")}!</div><p class="lead" style="margin:10px 0 0">Жообуңуз кабыл алынды ♥${gift}</p></div>`;
+    document.getElementById("thanks-card").scrollIntoView({ behavior: "smooth", block: "center" });
     setTimeout(loadWishes, 2500);
   } catch {
     btn.disabled = false; btn.textContent = "Жооп берүү";
